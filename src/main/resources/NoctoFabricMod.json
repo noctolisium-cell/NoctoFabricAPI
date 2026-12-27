@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "noctofabric-api",
+  "version": "${version}",
+  "name": "NoctoFabric API",
+  "description": "Standalone zero-Fabric-API runtime library for Minecraft 26.4.1 (events, lifecycle, networking, commands, HUD, resources).",
+  "authors": [
+    "Noctolisium Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/noctolisium-cell",
+    "sources": "https://github.com/noctolisium-cell",
+    "issues": "https://github.com/noctolisium-cell",
+    "email": "noctolisium@gmail.com"
+  },
+  "license": "MIT",
+  "noctoApi": ">=0.2.0-alpha",
+  "minecraft": "~${minecraft_version}",
+  "entrypoints": {
+    "main": [],
+    "client": [],
+    "server": []
+  },
+  "mixins": [
+    "noctofabricapi.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  }
+}

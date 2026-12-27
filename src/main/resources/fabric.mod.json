@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "noctofabric-api",
+  "version": "${version}",
+  "name": "NoctoFabric API",
+  "description": "Standalone zero-Fabric-API runtime library for Minecraft 26.4.1 by Noctolisium Team. Provides fast event buses, server/client lifecycle hooks, vanilla-backed CustomPacketPayload networking, server & client Brigadier commands, HUD layer rendering, and resource pack registration.",
+  "authors": [
+    "Noctolisium Team"
+  ],
+  "contact": {
+    "homepage": "https://github.com/noctolisium-cell",
+    "sources": "https://github.com/noctolisium-cell",
+    "issues": "https://github.com/noctolisium-cell",
+    "email": "noctolisium@gmail.com"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.noctolisium.noctofabricapi.NoctoFabricApiMod"
+    ]
+  },
+  "mixins": [
+    "noctofabricapi.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=25"
+  },
+  "custom": {
+    "modmenu": {
+      "badges": [
+        "library"
+      ]
+    }
+  }
+}

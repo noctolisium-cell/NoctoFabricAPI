@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.noctolisium.noctofabricapi.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CommandsMixin",
+    "EntityUnloadMixin",
+    "LivingEntityEventsMixin",
+    "MappedRegistryMixin",
+    "MinecraftServerLifecycleMixin",
+    "PackRepositoryMixin",
+    "PlayerListMixin",
+    "ServerLevelTickMixin",
+    "ServerPlayerGameModeMixin",
+    "net.ClientboundCustomPayloadPacketMixin",
+    "net.ServerCommonPacketListenerMixin",
+    "net.ServerboundCustomPayloadPacketMixin"
+  ],
+  "client": [
+    "client.ClientCommandInterceptMixin",
+    "client.ClientCommonPacketListenerMixin",
+    "client.ClientLifecycleMixin",
+    "client.GuiHudMixin",
+    "client.OptionsKeyMappingsMixin",
+    "client.ScreenEventsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
