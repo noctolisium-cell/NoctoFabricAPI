@@ -2,6 +2,7 @@ package com.noctolisium.noctofabricapi;
 
 import com.noctolisium.noctofabricapi.command.NoctoCommandEvents;
 import com.noctolisium.noctofabricapi.lifecycle.NoctoServerLifecycleEvents;
+import com.noctolisium.noctofabricapi.loader.NoctoModBridge;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,7 @@ public final class NoctoFabricApiMod implements ModInitializer {
     @Override
     public void onInitialize() {
         NoctoServerLifecycleEvents.SERVER_STARTING.register(NoctoCommandEvents::attachToServer);
-        LOGGER.info("NoctoFabricAPI initialized (MC 26.4.1 / Zero Fabric API mode).");
+        NoctoModBridge.initializeCommonMods();
+        LOGGER.info("NoctoFabricAPI initialized (MC 26.4.1 / Zero Fabric API / NoctoModBridge active).");
     }
 }

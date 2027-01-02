@@ -1,4 +1,8 @@
+import org.gradle.api.publish.PublishingExtension
+import org.gradle.api.publish.maven.MavenPublication
+
 plugins {
+    `java-library`
     alias(libs.plugins.fabric.loom)
     `maven-publish`
 }
@@ -53,6 +57,10 @@ if (isBuildTask && !project.hasProperty("noBump")) {
     }
 }
 
+val noctoMavenDirPath = providers.gradleProperty("noctoMavenDir")
+    .orElse(providers.environmentVariable("NOCTO_MAVEN_DIR"))
+    .orElse(rootProject.file("../NoctoMaven").absolutePath)
+
 group = property("maven_group").toString()
 version = currentApiVersion
 
@@ -61,6 +69,11 @@ base {
 }
 
 repositories {
+    mavenLocal()
+    maven {
+        name = "NoctoFabric"
+        url = uri("https://noctolisium-cell.github.io/maven/")
+    }
     mavenCentral()
     maven {
         name = "Fabric"
@@ -71,6 +84,8 @@ repositories {
 dependencies {
     minecraft(libs.minecraft)
     implementation(libs.fabric.loader)
+    api("com.noctolisium.noctofabric:nocto-api:0.3.8-beta")
+    include("com.noctolisium.noctofabric:nocto-api:0.3.8-beta")
 }
 
 java {
@@ -149,6 +164,38 @@ publishing {
         create<MavenPublication>("mavenJava") {
             from(components["java"])
             artifactId = "noctofabric-api"
+        }
+    }
+}
+
+allprojects {
+    plugins.withId("maven-publish") {
+        extensions.configure<PublishingExtension> {
+            repositories {
+                maven {
+                    name = "noctoPages"
+                    url = uri(rootProject.file(noctoMavenDirPath.get()))
+                }
+            }
+            publications.withType<MavenPublication>().configureEach {
+                pom {
+                    name.set(project.name)
+                    description.set("NoctoFabricAPI standalone zero-Fabric-API runtime library (${project.name})")
+                    url.set("https://github.com/noctolisium-cell/NoctoFabricAPI")
+                    licenses {
+                        license {
+                            name.set("MIT License")
+                        }
+                    }
+                    developers {
+                        developer {
+                            id.set("noctolisium")
+                            name.set("Noctolisium Team")
+                            email.set("noctolisium@gmail.com")
+                        }
+                    }
+                }
+            }
         }
     }
 }

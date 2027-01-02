@@ -16,8 +16,14 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
+    "preLaunch": [
+      "com.noctolisium.noctofabricapi.loader.NoctoModBridgePreLaunch"
+    ],
     "main": [
       "com.noctolisium.noctofabricapi.NoctoFabricApiMod"
+    ],
+    "client": [
+      "com.noctolisium.noctofabricapi.client.NoctoFabricApiClientMod"
     ]
   },
   "mixins": [

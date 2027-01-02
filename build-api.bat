@@ -37,8 +37,8 @@ set "JAVA_HOME=%JDK25_HOME%"
 set "PATH=%JAVA_HOME%\bin;%PATH%"
 echo [JAVA] Using JDK 25: %JAVA_HOME%
 
-echo [GRADLE] Running gradlew.bat build publishToMavenLocal --stacktrace ...
-call gradlew.bat build publishToMavenLocal --stacktrace
+echo [GRADLE] Running gradlew.bat build publishToMavenLocal publishAllPublicationsToNoctoPagesRepository --stacktrace ...
+call gradlew.bat build publishToMavenLocal publishAllPublicationsToNoctoPagesRepository --stacktrace
 if not "%errorlevel%"=="0" (
     echo.
     echo [ERROR] Build failed with exit code %errorlevel%.

@@ -2,8 +2,14 @@ package com.noctolisium.noctofabricapi.mixin;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.NoctoHolderBridge;
+import net.minecraft.core.RegistrationInfo;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -16,10 +22,12 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 
 /**
- * Позволяет модам и NoctoFabric Core регистрировать DataComponentType, Item, Block, EntityType
- * и другие записи в ванильные BuiltInRegistries во время onInitialize() без зависимости от Fabric API.
- * В ванильном Minecraft 26.4.1 BuiltInRegistries.bootStrap() замораживает реестры до запуска модов,
- * а при повторной заморозке (RegistryAccess.freeze) ванилла бросает "Tags already present before freezing".
+ * Позволяет модам и NoctoFabric Core регистрировать DataComponentType, Item, Block, EntityType,
+ * CreativeModeTab и другие записи в ванильные BuiltInRegistries во время onInitialize() без Fabric API.
+ * Автоматически финализирует:
+ *  - Holder.Reference.bindValue(value) (устраняет краш "Trying to access unbound value");
+ *  - Block.BLOCK_STATE_REGISTRY.add(state) и state.initCache() (устраняет кик IdMapper и краш рендера);
+ *  - Item.BY_BLOCK.put(block, blockItem).
  */
 @Mixin(MappedRegistry.class)
 public abstract class MappedRegistryMixin<T> {
@@ -70,6 +78,34 @@ public abstract class MappedRegistryMixin<T> {
     private void nocto$ensureIntrusiveHolders(T value, CallbackInfoReturnable<Holder.Reference<T>> cir) {
         if (this.frozen || (this.nocto$hadIntrusiveHolders && this.unregisteredIntrusiveHolders == null)) {
             nocto$unfreezeForModRegistration();
+        }
+    }
+
+    @Inject(method = "register", at = @At("RETURN"), require = 0)
+    private void nocto$finalizeLateRegistration(
+            ResourceKey<T> key,
+            T value,
+            RegistrationInfo registrationInfo,
+            CallbackInfoReturnable<Holder.Reference<T>> cir
+    ) {
+        if (!this.nocto$frozenOnce || value == null) {
+            return;
+        }
+        Holder.Reference<T> ref = cir.getReturnValue();
+        NoctoHolderBridge.bindIfUnbound(ref, value);
+
+        if (value instanceof Block block) {
+            for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+                if (Block.BLOCK_STATE_REGISTRY.getId(state) < 0) {
+                    Block.BLOCK_STATE_REGISTRY.add(state);
+                }
+                state.initCache();
+            }
+        } else if (value instanceof BlockItem blockItem) {
+            Block block = blockItem.getBlock();
+            if (block != null) {
+                Item.BY_BLOCK.putIfAbsent(block, blockItem);
+            }
         }
     }
 
